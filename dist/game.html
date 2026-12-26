@@ -20,15 +20,24 @@
           <span>Воки-воки</span>
         </a>
         <div class="topbar-actions">
-          <button class="new-game-button" id="new-game-button" type="button">Новая игра</button>
+          <details class="score-menu" id="score-menu" hidden>
+            <summary class="score-badge" id="score-badge"></summary>
+            <div class="score-panel">
+              <table class="scoreboard" id="scoreboard">
+                <caption>Счёт</caption>
+                <thead><tr><th scope="col">Команда</th><th scope="col">Очки</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </details>
+          <details class="game-menu">
+            <summary class="menu-toggle" aria-label="Меню игры"><span aria-hidden="true"></span></summary>
+            <div class="menu-panel">
+              <button class="new-game-button" id="new-game-button" type="button">Новая игра</button>
+            </div>
+          </details>
         </div>
       </header>
-
-      <table class="scoreboard" id="scoreboard" hidden>
-        <caption>Счёт</caption>
-        <thead><tr><th scope="col">Команда</th><th scope="col">Очки</th></tr></thead>
-        <tbody></tbody>
-      </table>
 
       <section class="dice-screen screen active" id="dice-screen" aria-label="Бросок кубика">
         <div class="turn-card" id="dice-turn" hidden></div>

@@ -54,7 +54,7 @@ function renderTeam(team, defaultPlayers, previousCard = null) {
       name.textContent = candidate.name;
       option.append(crest, name);
       option.addEventListener('click', () => {
-        const replacement = { id: createId(), name: candidate.name, image: candidate.image, score: 0, players: [], initialPlayers: shuffle(candidate.players).slice(0, team.players.length) };
+        const replacement = { id: createId(), name: candidate.name, image: candidate.image, color: candidate.color, score: 0, players: [], initialPlayers: shuffle(candidate.players).slice(0, team.players.length) };
         teams[teams.indexOf(team)] = replacement;
         teamDialog.close();
         renderTeam(replacement, candidate.players, card);
@@ -183,7 +183,7 @@ generateForm.addEventListener('submit', (event) => {
   teams.length = 0;
   teamsContainer.replaceChildren();
   candidates.forEach(({ candidate, players }) => {
-    const team = { id: createId(), name: candidate.name, image: candidate.image, score: 0, players: [], initialPlayers: players };
+    const team = { id: createId(), name: candidate.name, image: candidate.image, color: candidate.color, score: 0, players: [], initialPlayers: players };
     teams.push(team);
     renderTeam(team, candidate.players);
   });

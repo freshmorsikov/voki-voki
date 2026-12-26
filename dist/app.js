@@ -16,6 +16,9 @@ const fifthTaskButtons = document.querySelectorAll('.answer-five');
 const sixthTaskButtons = document.querySelector('#answer-six-buttons');
 const rerollButton = document.querySelector('#reroll-button');
 const announcer = document.querySelector('#announcer');
+const scoreBadge = document.querySelector('#score-badge');
+const gameMenu = document.querySelector('.game-menu');
+const scoreMenu = document.querySelector('#score-menu');
 const scoreboard = document.querySelector('#scoreboard');
 
 const turnCards = [document.querySelector('#dice-turn'), document.querySelector('#task-turn')];
@@ -73,20 +76,47 @@ function renderTurn() {
   });
 }
 
+const teamColors = new Map();
+function teamColor(team) {
+  const color = teamColors.get(team.name) || team.color;
+  return typeof color === 'string' && /^#[0-9a-f]{6}$/i.test(color) ? color : '';
+}
+
 function renderScoreboard() {
   if (!game) return;
-  const rows = game.teams.map((team) => {
+  const scores = game.teams.map((team) => Number.isFinite(team.score) ? team.score : 0);
+  const scoreParts = [];
+  game.teams.forEach((team, index) => {
+    if (index) {
+      const separator = document.createElement('span');
+      separator.className = 'score-separator';
+      separator.textContent = ':';
+      scoreParts.push(separator);
+    }
+    const value = document.createElement('span');
+    value.textContent = scores[index];
+    value.style.color = teamColor(team);
+    scoreParts.push(value);
+  });
+  scoreBadge.replaceChildren(...scoreParts);
+  scoreBadge.setAttribute('aria-label', `Счёт: ${game.teams.map((team, index) => `${team.name} — ${scores[index]}`).join(', ')}`);
+  scoreBadge.title = game.teams.map((team, index) => `${team.name}: ${scores[index]}`).join(' · ');
+  const rows = game.teams.map((team, index) => {
     const row = document.createElement('tr');
     const name = document.createElement('th');
     name.scope = 'row';
     name.textContent = team.name;
     const score = document.createElement('td');
-    score.textContent = Number.isFinite(team.score) ? team.score : 0;
+    score.textContent = scores[index];
+    const scoreValue = document.createElement('span');
+    scoreValue.textContent = scores[index];
+    scoreValue.style.color = teamColor(team);
+    score.replaceChildren(scoreValue);
     row.append(name, score);
     return row;
   });
   scoreboard.querySelector('tbody').replaceChildren(...rows);
-  scoreboard.hidden = false;
+  scoreMenu.hidden = false;
 }
 
 function advanceTurn() {
@@ -299,6 +329,20 @@ hardButton.addEventListener('click', async () => {
   }
 });
 
+
+document.addEventListener('click', (event) => {
+  if (!gameMenu.contains(event.target)) gameMenu.open = false;
+  if (!scoreMenu.contains(event.target)) scoreMenu.open = false;
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape') return;
+  const openMenu = [gameMenu, scoreMenu].find((menu) => menu.open);
+  if (openMenu) {
+    openMenu.open = false;
+    openMenu.querySelector('summary').focus();
+  }
+});
+
 newGameButton.addEventListener('click', () => {
   window.location.href = `new-game.html?theme=${themeId}`;
 });
@@ -333,3 +377,18 @@ fifthTaskButtons.forEach((button) => {
 renderTurn();
 renderScoreboard();
 setDiceValue(1);
+
+// Older saved games do not contain colors, so look them up in the theme config.
+if (game) {
+  fetch(`${themeId}/themes.json`)
+    .then((response) => {
+      if (!response.ok) throw new Error('Не удалось загрузить цвета команд');
+      return response.json();
+    })
+    .then((theme) => {
+      if (!Array.isArray(theme.teams)) return;
+      theme.teams.forEach((team) => teamColors.set(team.name, team.color));
+      renderScoreboard();
+    })
+    .catch(() => { /* Keep saved colors or the default score color. */ });
+}
