@@ -9,6 +9,18 @@ const resultDie = document.querySelector('#result-die');
 const taskTitle = document.querySelector('#task-title');
 const taskDescription = document.querySelector('#task-description');
 const wordsList = document.querySelector('#words-list');
+const wordsBlock = document.querySelector('.words-block');
+const timerStart = document.querySelector('#timer-start');
+const timerDisplay = document.querySelector('#timer-display');
+const timerControls = document.querySelector('#timer-controls');
+const timerPause = document.querySelector('#timer-pause');
+const timerPauseLabel = document.querySelector('#timer-pause-label');
+const timerPauseIcon = timerPause.querySelector('.timer-pause-icon');
+const USE_TIMER = true; // Replace with a game condition when timer settings are available.
+const TIMER_SECONDS = 60;
+let timerInterval = null;
+let timerEndTime = 0;
+let timerRemaining = 0;
 const wrongButton = document.querySelector('#wrong-button');
 const correctButton = document.querySelector('#correct-button');
 const correctPoints = document.querySelector('#correct-points');
@@ -225,7 +237,71 @@ async function getNextCard(onlyNumber = null) {
   return { number: task.number, card: task.cards[index], index };
 }
 
+function stopTimer() {
+  clearInterval(timerInterval);
+  timerInterval = null;
+}
+
+function prepareTimer() {
+  stopTimer();
+  wordsBlock.classList.toggle('is-hidden', USE_TIMER);
+  wordsList.setAttribute('aria-hidden', String(USE_TIMER));
+  timerStart.hidden = !USE_TIMER;
+  timerControls.hidden = true;
+  timerDisplay.textContent = '';
+  timerDisplay.classList.remove('is-expired');
+  timerPause.disabled = false;
+  timerPauseLabel.textContent = 'Пауза';
+  timerPauseIcon.textContent = 'Ⅱ';
+}
+
+function updateTimer() {
+  timerRemaining = Math.max(0, timerEndTime - Date.now());
+  const remaining = Math.ceil(timerRemaining / 1000);
+  timerDisplay.textContent = `${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, '0')}`;
+  if (!remaining) {
+    stopTimer();
+    timerDisplay.classList.add('is-expired');
+    timerPause.disabled = true;
+    announcer.textContent = 'Время вышло.';
+  }
+}
+
+function runTimer() {
+  timerEndTime = Date.now() + timerRemaining;
+  updateTimer();
+  if (timerRemaining > 0) timerInterval = setInterval(updateTimer, 250);
+}
+
+timerStart.addEventListener('click', () => {
+  wordsBlock.classList.remove('is-hidden');
+  wordsList.removeAttribute('aria-hidden');
+  timerStart.hidden = true;
+  wordsList.focus({ preventScroll: true });
+  timerControls.hidden = false;
+  timerRemaining = TIMER_SECONDS * 1000;
+  runTimer();
+  announcer.textContent = 'Таймер запущен. Время: одна минута.';
+});
+
+timerPause.addEventListener('click', () => {
+  if (timerInterval !== null) {
+    updateTimer();
+    if (!timerRemaining) return;
+    stopTimer();
+    timerPauseLabel.textContent = 'Продолжить';
+    timerPauseIcon.textContent = '▶';
+    announcer.textContent = 'Таймер на паузе.';
+  } else {
+    timerPauseLabel.textContent = 'Пауза';
+    timerPauseIcon.textContent = 'Ⅱ';
+    runTimer();
+    announcer.textContent = 'Таймер продолжен.';
+  }
+});
+
 function showCard(number, card, index) {
+  prepareTimer();
   correctPoints.textContent = `+${number} ${number === 1 ? 'очко' : number < 5 ? 'очка' : 'очков'}`;
   correctButton.hidden = number === 5 || number === 6;
   fifthTaskButtons.forEach((button) => { button.hidden = number !== 5; });
@@ -350,6 +426,7 @@ newGameButton.addEventListener('click', () => {
 rollButton.addEventListener('click', rollDice);
 rerollButton.addEventListener('click', () => {
   if (rolling) return;
+  stopTimer();
   taskScreen.classList.remove('active');
   diceScreen.classList.add('active');
   rollButton.classList.remove('is-showing-result');
@@ -362,6 +439,7 @@ function finishTurn(points) {
     renderScoreboard();
   }
   advanceTurn();
+  stopTimer();
   taskScreen.classList.remove('active');
   diceScreen.classList.add('active');
   rollButton.classList.remove('is-rolling');

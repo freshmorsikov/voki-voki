@@ -97,17 +97,24 @@
 
       <section class="task-screen screen" id="task-screen" aria-live="polite" aria-labelledby="task-title">
         <div class="turn-card turn-card-task" id="task-turn" hidden></div>
-        <div class="result-die" id="result-die" data-value="1" role="img" aria-label="Результат броска: 1">
-          <span class="result-pip rp1"></span><span class="result-pip rp2"></span><span class="result-pip rp3"></span>
-          <span class="result-pip rp4"></span><span class="result-pip rp5"></span><span class="result-pip rp6"></span>
-          <span class="result-pip rp7"></span><span class="result-pip rp8"></span><span class="result-pip rp9"></span>
-        </div>
         <article class="task-card">
           <div class="card-glow" aria-hidden="true"></div>
-          <h1 id="task-title" tabindex="-1">Загружаем задание…</h1>
+          <div class="task-heading">
+            <div class="result-die" id="result-die" data-value="1" role="img" aria-label="Результат броска: 1">
+              <span class="result-pip rp1"></span><span class="result-pip rp2"></span><span class="result-pip rp3"></span>
+              <span class="result-pip rp4"></span><span class="result-pip rp5"></span><span class="result-pip rp6"></span>
+              <span class="result-pip rp7"></span><span class="result-pip rp8"></span><span class="result-pip rp9"></span>
+            </div>
+            <h1 id="task-title" tabindex="-1">Загружаем задание…</h1>
+          </div>
           <p class="task-description" id="task-description"></p>
           <div class="words-block">
-            <ul class="words-list" id="words-list"></ul>
+            <ul class="words-list" id="words-list" tabindex="-1"></ul>
+            <button class="timer-start" id="timer-start" type="button" hidden><span class="timer-pause-icon" aria-hidden="true">▶</span><span>Запустить таймер</span></button>
+          </div>
+          <div class="timer-controls" id="timer-controls" hidden>
+            <span class="timer-display" id="timer-display"></span>
+            <button class="timer-pause" id="timer-pause" type="button"><span class="timer-pause-icon" aria-hidden="true">Ⅱ</span><span id="timer-pause-label">Пауза</span></button>
           </div>
         </article>
         <div class="answer-actions">
