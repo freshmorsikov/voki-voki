@@ -23,6 +23,8 @@ let timerSeconds = TIMER_SECONDS;
 let timerInterval = null;
 let timerEndTime = 0;
 let timerRemaining = 0;
+let timerWarnings = [];
+let timerAudio = null;
 const wrongButton = document.querySelector('#wrong-button');
 const correctButton = document.querySelector('#correct-button');
 const correctPoints = document.querySelector('#correct-points');
@@ -246,6 +248,7 @@ function stopTimer() {
 
 function prepareTimer() {
   stopTimer();
+  timerWarnings = [120, 60].filter((seconds) => seconds < timerSeconds);
   timerStartLabel.textContent = `Запустить таймер (${timerSeconds / 60} мин)`;
   wordsBlock.classList.toggle('is-hidden', USE_TIMER);
   wordsList.setAttribute('aria-hidden', String(USE_TIMER));
@@ -258,6 +261,29 @@ function prepareTimer() {
   timerPauseIcon.textContent = 'Ⅱ';
 }
 
+function playTimerWarning() {
+  if (!timerAudio || timerAudio.state !== 'running') return;
+  const oscillator = timerAudio.createOscillator();
+  const gain = timerAudio.createGain();
+  const now = timerAudio.currentTime;
+  oscillator.type = 'sine';
+  oscillator.frequency.value = 880;
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.exponentialRampToValueAtTime(0.25, now + 0.02);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.3);
+  oscillator.connect(gain);
+  gain.connect(timerAudio.destination);
+  oscillator.start(now);
+  oscillator.stop(now + 0.3);
+}
+
+function announceTimeUp() {
+  if (!('speechSynthesis' in window)) return;
+  const message = new SpeechSynthesisUtterance('Время');
+  message.lang = 'ru-RU';
+  window.speechSynthesis.speak(message);
+}
+
 function updateTimer() {
   timerRemaining = Math.max(0, timerEndTime - Date.now());
   const remaining = Math.ceil(timerRemaining / 1000);
@@ -267,6 +293,11 @@ function updateTimer() {
     timerDisplay.classList.add('is-expired');
     timerPause.disabled = true;
     announcer.textContent = 'Время вышло.';
+    timerWarnings = [];
+    announceTimeUp();
+  } else if (timerWarnings.some((seconds) => timerRemaining <= seconds * 1000)) {
+    timerWarnings = timerWarnings.filter((seconds) => timerRemaining > seconds * 1000);
+    playTimerWarning();
   }
 }
 
@@ -277,6 +308,11 @@ function runTimer() {
 }
 
 timerStart.addEventListener('click', () => {
+  const AudioContext = window.AudioContext || window.webkitAudioContext;
+  if (AudioContext) {
+    if (!timerAudio) timerAudio = new AudioContext();
+    if (timerAudio.state === 'suspended') timerAudio.resume();
+  }
   wordsBlock.classList.remove('is-hidden');
   wordsList.removeAttribute('aria-hidden');
   timerStart.hidden = true;
