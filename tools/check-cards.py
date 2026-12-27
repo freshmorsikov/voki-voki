@@ -25,6 +25,27 @@ TASKS = {
 WORD_COUNT = {'Блиц': 3, 'Имена': 6}
 MAX_WORDS = {'Рисунок': 4, 'Жесты': 4, 'Пластилиновая корова': 4, 'Штука': 4}
 REVERSE_LENGTH = (8, 15)
+REVERSE_SUFFIXES = ('ник', 'ец', 'тель', 'ость', 'ие', 'ство')
+REVERSE_SUFFIX_SHARE = 0.15
+VOWELS = 'аеёиоуыэюя'
+CONSONANTS = 'бвгджзклмнпрстфхцчшщ'
+
+
+def reverse_traps(word):
+    """Буквосочетания, которые при чтении задом наперёд звучат иначе (rules.md, задание № 2)."""
+    w = word.lower()
+    traps = []
+    if re.search('ст|зд|тс|дс', w):
+        traps.append('ст/зд → ц')
+    if re.search('[ьъ]', w):
+        traps.append('ь/ъ')
+    if re.search(f'[{VOWELS}]й', w):
+        traps.append('гласная + й')
+    if re.search('(ие|ия|ье|ья)$', w):
+        traps.append('окончание -ие/-ия/-ье')
+    if re.search(f'[{CONSONANTS}]{{3,}}', w):
+        traps.append('три согласные подряд')
+    return traps
 
 
 def normalize(text):
@@ -74,6 +95,7 @@ def check_theme(theme_dir):
     descriptions = {}
     answers = {}  # нормализованный ответ -> список мест
     names_seen = {}
+    reverse_words = []
     for number, allowed in TASKS.items():
         path = theme_dir / f'{number}.json'
         try:
@@ -107,8 +129,12 @@ def check_theme(theme_dir):
                 if task == 'Наоборотка':
                     if not re.fullmatch(r'[А-Яа-яЁё]+', word):
                         error(f'{where}: «{word}» должно быть одним словом без пробелов и дефисов')
-                    elif not REVERSE_LENGTH[0] <= len(word) <= REVERSE_LENGTH[1]:
-                        warn(f'{where}: «{word}» — {len(word)} букв, ориентир {REVERSE_LENGTH[0]}–{REVERSE_LENGTH[1]}')
+                    else:
+                        reverse_words.append(word)
+                        if not REVERSE_LENGTH[0] <= len(word) <= REVERSE_LENGTH[1]:
+                            warn(f'{where}: «{word}» — {len(word)} букв, ориентир {REVERSE_LENGTH[0]}–{REVERSE_LENGTH[1]}')
+                        if not reverse_traps(word):
+                            warn(f'{where}: в «{word}» нет буквосочетаний, которые наоборот звучат иначе')
                 if re.search(r'[A-Za-z]', word):
                     error(f'{where}: «{word}» содержит латиницу')
                 key = normalize(word)
@@ -118,6 +144,10 @@ def check_theme(theme_dir):
                     names_seen.setdefault(key, where)
                     continue
                 answers.setdefault(key, []).append(where)
+    for suffix in REVERSE_SUFFIXES:
+        same = [w for w in reverse_words if w.lower().endswith(suffix)]
+        if reverse_words and len(same) > REVERSE_SUFFIX_SHARE * len(reverse_words):
+            warn(f'2.json: на «-{suffix}» кончаются {len(same)} слов из {len(reverse_words)}, ориентир — не больше {REVERSE_SUFFIX_SHARE:.0%}')
     for key, places in answers.items():
         if len(places) > 1:
             error(f'ответ «{key}» повторяется: {", ".join(places)}')
