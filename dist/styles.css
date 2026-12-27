@@ -157,6 +157,7 @@ h1 em { color: #d9cdfd; font-style: normal; }
 .words-block { position: relative; margin-top: 30px; }
 .words-block.is-hidden .words-list { filter: blur(9px); user-select: none; }
 .timer-start, .timer-pause { display: inline-flex; align-items: center; justify-content: center; gap: 12px; width: 200px; height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: #805be5; color: #fff; font-size: 13px; font-weight: 800; white-space: nowrap; cursor: pointer; }
+.timer-start { width: 230px; }
 .timer-start { position: absolute; z-index: 1; top: 50%; left: 50%; transform: translate(-50%, -50%); }
 .timer-start:hover, .timer-pause:hover { background: #6d4bd0; }
 .timer-start[hidden], .timer-controls[hidden] { display: none; }

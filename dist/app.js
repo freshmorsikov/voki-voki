@@ -11,6 +11,7 @@ const taskDescription = document.querySelector('#task-description');
 const wordsList = document.querySelector('#words-list');
 const wordsBlock = document.querySelector('.words-block');
 const timerStart = document.querySelector('#timer-start');
+const timerStartLabel = document.querySelector('#timer-start-label');
 const timerDisplay = document.querySelector('#timer-display');
 const timerControls = document.querySelector('#timer-controls');
 const timerPause = document.querySelector('#timer-pause');
@@ -18,6 +19,7 @@ const timerPauseLabel = document.querySelector('#timer-pause-label');
 const timerPauseIcon = timerPause.querySelector('.timer-pause-icon');
 const USE_TIMER = true; // Replace with a game condition when timer settings are available.
 const TIMER_SECONDS = 60;
+let timerSeconds = TIMER_SECONDS;
 let timerInterval = null;
 let timerEndTime = 0;
 let timerRemaining = 0;
@@ -244,6 +246,7 @@ function stopTimer() {
 
 function prepareTimer() {
   stopTimer();
+  timerStartLabel.textContent = `Запустить таймер (${timerSeconds / 60} мин)`;
   wordsBlock.classList.toggle('is-hidden', USE_TIMER);
   wordsList.setAttribute('aria-hidden', String(USE_TIMER));
   timerStart.hidden = !USE_TIMER;
@@ -279,9 +282,10 @@ timerStart.addEventListener('click', () => {
   timerStart.hidden = true;
   wordsList.focus({ preventScroll: true });
   timerControls.hidden = false;
-  timerRemaining = TIMER_SECONDS * 1000;
+  timerRemaining = timerSeconds * 1000;
   runTimer();
-  announcer.textContent = 'Таймер запущен. Время: одна минута.';
+  const duration = timerSeconds === 180 ? 'три минуты' : timerSeconds === 120 ? 'две минуты' : 'одна минута';
+  announcer.textContent = `Таймер запущен. Время: ${duration}.`;
 });
 
 timerPause.addEventListener('click', () => {
@@ -301,6 +305,7 @@ timerPause.addEventListener('click', () => {
 });
 
 function showCard(number, card, index) {
+  timerSeconds = number === 5 ? 180 : number === 6 && card.task === 'Пластилиновая корова' ? 120 : TIMER_SECONDS;
   prepareTimer();
   correctPoints.textContent = `+${number} ${number === 1 ? 'очко' : number < 5 ? 'очка' : 'очков'}`;
   correctButton.hidden = number === 5 || number === 6;

@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=2" />
   </head>
   <body>
     <main class="game-shell">
@@ -110,7 +110,7 @@
           <p class="task-description" id="task-description"></p>
           <div class="words-block">
             <ul class="words-list" id="words-list" tabindex="-1"></ul>
-            <button class="timer-start" id="timer-start" type="button" hidden><span class="timer-pause-icon" aria-hidden="true">▶</span><span>Запустить таймер</span></button>
+            <button class="timer-start" id="timer-start" type="button" hidden><span class="timer-pause-icon" aria-hidden="true">▶</span><span id="timer-start-label">Запустить таймер (1 мин)</span></button>
           </div>
           <div class="timer-controls" id="timer-controls" hidden>
             <span class="timer-display" id="timer-display"></span>
@@ -129,6 +129,6 @@
       </section>
     </main>
     <p class="visually-hidden" id="announcer" aria-live="assertive"></p>
-    <script src="app.js?v=2"></script>
+    <script src="app.js?v=4"></script>
   </body>
 </html>
