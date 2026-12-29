@@ -1,50 +1,105 @@
-:root { color-scheme: dark; font-family: Manrope, Arial, sans-serif; color: #faf7fb; background: #18132e; }
+:root { color-scheme: dark; font-family: Comfortaa, Arial, sans-serif; color: #faf7fb; background: #18132e; }
 * { box-sizing: border-box; }
 body { margin: 0; min-width: 320px; background: radial-gradient(ellipse at 50% -15%, #48346a 0, transparent 46%), radial-gradient(ellipse at 0 85%, #28244b 0, transparent 34%), #18132e; }
 .home { position: relative; isolation: isolate; overflow: hidden; min-height: 100vh; padding: 30px clamp(22px, 6vw, 90px) 26px; }
-.stars { position: absolute; z-index: -1; inset: 0; pointer-events: none; opacity: .45; background-image: radial-gradient(circle, #d4c6ed 0 1px, transparent 1.5px), radial-gradient(circle, #a890d2 0 1px, transparent 1.5px); background-size: 179px 179px, 251px 251px; background-position: 27px 48px, 104px 128px; }
+.stars {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle 1px at 49.8% 13.6%, rgba(190,178,230,.32) 0, transparent 100%),
+    radial-gradient(circle 1px at 78.4% 49.0%, rgba(220,200,255,.42) 0, transparent 100%),
+    radial-gradient(circle 1.4px at 65.6% 41.4%, rgba(255,255,255,.55) 0, transparent 100%),
+    radial-gradient(circle 1px at 12.5% 50.8%, rgba(190,178,230,.32) 0, transparent 100%),
+    radial-gradient(circle 1.4px at 23.1% 66.0%, rgba(255,255,255,.55) 0, transparent 100%),
+    radial-gradient(circle 1px at 24.1% 18.8%, rgba(220,200,255,.42) 0, transparent 100%),
+    radial-gradient(circle 0.7px at 66.2% 88.2%, rgba(220,200,255,.42) 0, transparent 100%),
+    radial-gradient(circle 1px at 92.8% 8.2%, rgba(255,255,255,.55) 0, transparent 100%),
+    radial-gradient(circle 1px at 11.0% 57.6%, rgba(255,255,255,.55) 0, transparent 100%),
+    radial-gradient(circle 1px at 31.3% 43.2%, rgba(220,200,255,.42) 0, transparent 100%),
+    radial-gradient(circle 0.7px at 27.4% 2.1%, rgba(190,178,230,.32) 0, transparent 100%),
+    radial-gradient(circle 1.2px at 56.3% 84.5%, rgba(255,255,255,.55) 0, transparent 100%),
+    radial-gradient(circle 1px at 3.1% 18.4%, rgba(190,178,230,.32) 0, transparent 100%),
+    radial-gradient(circle 1px at 40.5% 50.7%, rgba(220,200,255,.42) 0, transparent 100%),
+    radial-gradient(circle 1.2px at 52.8% 91.2%, rgba(190,178,230,.32) 0, transparent 100%),
+    radial-gradient(circle 0.8px at 61.5% 36.0%, rgba(190,178,230,.32) 0, transparent 100%),
+    radial-gradient(circle 1px at 64.6% 18.3%, rgba(220,200,255,.42) 0, transparent 100%),
+    radial-gradient(circle 1.4px at 61.2% 72.2%, rgba(220,200,255,.42) 0, transparent 100%),
+    radial-gradient(circle 1px at 10.5% 41.8%, rgba(255,255,255,.55) 0, transparent 100%),
+    radial-gradient(circle 1px at 58.9% 39.6%, rgba(190,178,230,.32) 0, transparent 100%),
+    radial-gradient(circle 1.2px at 14.7% 26.0%, rgba(220,200,255,.42) 0, transparent 100%),
+    radial-gradient(circle 0.8px at 81.3% 38.8%, rgba(220,200,255,.42) 0, transparent 100%),
+    radial-gradient(circle 0.7px at 37.6% 30.0%, rgba(190,178,230,.32) 0, transparent 100%),
+    radial-gradient(circle 0.7px at 66.5% 64.9%, rgba(255,255,255,.55) 0, transparent 100%),
+    radial-gradient(circle 0.8px at 29.0% 1.3%, rgba(255,255,255,.55) 0, transparent 100%),
+    radial-gradient(circle 1.4px at 35.5% 34.3%, rgba(190,178,230,.32) 0, transparent 100%),
+    radial-gradient(circle 1.2px at 5.4% 60.3%, rgba(255,255,255,.55) 0, transparent 100%),
+    radial-gradient(circle 1px at 46.3% 46.2%, rgba(190,178,230,.32) 0, transparent 100%),
+    radial-gradient(circle 1.4px at 35.8% 96.4%, rgba(190,178,230,.32) 0, transparent 100%),
+    radial-gradient(circle 1.4px at 14.2% 73.1%, rgba(255,255,255,.55) 0, transparent 100%),
+    radial-gradient(circle 0.7px at 6.3% 60.6%, rgba(190,178,230,.32) 0, transparent 100%),
+    radial-gradient(circle 0.7px at 35.8% 7.4%, rgba(190,178,230,.32) 0, transparent 100%),
+    radial-gradient(circle 1px at 1.0% 85.0%, rgba(255,255,255,.55) 0, transparent 100%),
+    radial-gradient(circle 1px at 5.6% 24.5%, rgba(255,255,255,.55) 0, transparent 100%),
+    radial-gradient(circle 1.4px at 32.8% 67.4%, rgba(190,178,230,.32) 0, transparent 100%),
+    radial-gradient(circle 1.4px at 21.6% 48.0%, rgba(220,200,255,.42) 0, transparent 100%),
+    radial-gradient(circle 1.4px at 63.8% 61.3%, rgba(220,200,255,.42) 0, transparent 100%),
+    radial-gradient(circle 1px at 4.4% 60.1%, rgba(220,200,255,.42) 0, transparent 100%),
+    radial-gradient(circle 1px at 98.2% 91.6%, rgba(255,255,255,.55) 0, transparent 100%),
+    radial-gradient(circle 0.8px at 11.5% 51.5%, rgba(220,200,255,.42) 0, transparent 100%),
+    radial-gradient(circle 1.2px at 48.4% 65.1%, rgba(255,255,255,.55) 0, transparent 100%),
+    radial-gradient(circle 1.2px at 67.1% 29.3%, rgba(190,178,230,.32) 0, transparent 100%),
+    radial-gradient(circle 1.2px at 33.3% 8.5%, rgba(190,178,230,.32) 0, transparent 100%),
+    radial-gradient(circle 1.2px at 94.1% 7.3%, rgba(190,178,230,.32) 0, transparent 100%),
+    radial-gradient(circle 0.7px at 2.5% 45.5%, rgba(255,255,255,.55) 0, transparent 100%),
+    radial-gradient(circle 1px at 86.5% 96.3%, rgba(190,178,230,.32) 0, transparent 100%),
+    radial-gradient(circle 0.7px at 86.8% 83.0%, rgba(190,178,230,.32) 0, transparent 100%),
+    radial-gradient(circle 0.7px at 51.1% 78.0%, rgba(255,255,255,.55) 0, transparent 100%),
+    radial-gradient(circle 1.2px at 20.0% 34.2%, rgba(255,255,255,.55) 0, transparent 100%),
+    radial-gradient(circle 0.8px at 30.0% 95.9%, rgba(255,255,255,.55) 0, transparent 100%),
+    radial-gradient(circle 0.7px at 88.0% 53.8%, rgba(255,255,255,.55) 0, transparent 100%),
+    radial-gradient(circle 1.4px at 36.8% 98.2%, rgba(220,200,255,.42) 0, transparent 100%),
+    radial-gradient(circle 1.2px at 94.4% 64.8%, rgba(190,178,230,.32) 0, transparent 100%),
+    radial-gradient(circle 1.2px at 86.8% 22.3%, rgba(255,255,255,.55) 0, transparent 100%),
+    radial-gradient(circle 1px at 3.0% 10.2%, rgba(190,178,230,.32) 0, transparent 100%);
+}
 .home-header { display: flex; justify-content: space-between; max-width: 1300px; margin: auto; }
 .header-note { color: #aaa0bd; font-size: 10px; font-weight: 800; letter-spacing: .16em; }
 .header-note span { margin-right: 8px; color: #d8c3f5; font-size: 15px; }
 .header-note-right span { margin: 0 0 0 8px; }
 .hero { max-width: 920px; margin: 8px auto 0; text-align: center; }
 .logo { display: block; width: min(560px, 85%); height: auto; margin: -5px auto -25px; }
-.intro { margin: 0; color: #bcb2cc; font-size: 14px; line-height: 1.8; }
+.intro { margin: 0; color: #d3cadf; font-size: 15px; line-height: 1.7; }
 .section-heading { display: flex; justify-content: center; align-items: center; gap: 30px; margin: 43px 0 25px; }
 .heading-star { color: #aa8cce; font-size: 25px; }
 .eyebrow { margin: 0 0 10px; color: #c1a7dc; font-size: 10px; font-weight: 800; letter-spacing: .2em; }
-h1 { margin: 0; font-family: Comfortaa, sans-serif; font-size: clamp(26px, 4vw, 38px); letter-spacing: -.04em; }
-.worlds { margin-top: 43px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; text-align: left; }
-.world { position: relative; display: flex; flex-direction: column; overflow: hidden; min-height: 350px; border: 1px solid #ffffff26; border-radius: 24px; color: inherit; text-decoration: none; box-shadow: 0 18px 45px #09061935; }
+h1 { margin: 36px 0 0; font-family: Comfortaa, sans-serif; font-size: clamp(24px, 3vw, 30px); letter-spacing: -.04em; }
+.worlds { margin-top: 22px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; text-align: left; }
+.world { position: relative; display: flex; flex-direction: column; overflow: hidden; min-height: 320px; border: 1px solid #ffffff26; border-radius: 24px; color: inherit; text-decoration: none; box-shadow: 0 18px 45px #09061935; }
 .world-potter { background: linear-gradient(135deg, #655095, #3a315c 68%, #302a4e); transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
-.world:hover { transform: translateY(-5px); border-color: #d7c4f5a8; box-shadow: 0 24px 50px #09061965; }
+.world:is(a):hover { transform: translateY(-5px); border-color: #d7c4f5a8; box-shadow: 0 24px 50px #09061965; }
 .world:focus-visible { outline: 3px solid #f4dca3; outline-offset: 5px; }
 .world-thrones { transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; background: linear-gradient(135deg, #485565, #303949 65%, #282d40); }
-.world-suggest { background: radial-gradient(circle at 85% 12%, #c18ebd55, transparent 48%), linear-gradient(135deg, #765474, #503a5d 68%, #382e50); transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+.world-suggest { background: radial-gradient(circle at 85% 12%, #c18ebd55, transparent 48%), linear-gradient(135deg, #765474, #503a5d 68%, #382e50); }
 .world-top { position: relative; z-index: 1; display: flex; justify-content: space-between; padding: 23px 25px 0; }
 .world-number { color: #ffffff99; font-size: 10px; font-weight: 800; letter-spacing: .16em; }
 .world-icon { color: #ffffffa6; font-size: 22px; line-height: .8; }
-.world-art { position: relative; flex: 0 0 150px; align-self: center; width: 180px; height: 150px; margin-top: 12px; }
+.world-art { position: relative; flex: 0 0 125px; align-self: center; width: 180px; height: 125px; margin-top: 12px; }
 .world-image { position: absolute; inset: 50% auto auto 50%; width: 120px; height: 95px; object-fit: contain; transform: translate(-50%, -50%); }
 .world-content { position: relative; z-index: 1; display: flex; align-items: flex-start; flex-direction: column; margin-top: auto; padding: 0 25px 25px; }
-.world-kicker { color: #dfc6f4; font-size: 10px; font-weight: 800; letter-spacing: .16em; }
+.world-kicker { color: #dfc6f4; font-size: 12px; font-weight: 800; letter-spacing: .12em; }
 .world-thrones .world-kicker { color: #c7d6db; }
 .world-content strong { margin: 10px 0 8px; font-family: Comfortaa, sans-serif; font-size: clamp(21px, 2.6vw, 27px); letter-spacing: -.04em; }
-.world-description { max-width: 260px; color: #ffffffad; font-size: 12px; line-height: 1.6; }
+.world-description { max-width: 300px; color: #ffffffe0; font-size: 14px; line-height: 1.6; }
 .world-action { display: flex; justify-content: space-between; gap: 30px; align-items: center; margin-top: 22px; padding: 10px 22px; border-radius: 100px; background: #f7edf9; color: #352b4b; font-size: 16px; font-weight: 800; }
 .suggest-actions { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; margin-top: 22px; }
-.suggest-actions .world-action { justify-content: center; gap: 5px; min-width: 0; margin: 0; padding: 10px 16px; border: 1px solid transparent; font-family: inherit; font-size: 16px; line-height: 1.3; text-align: center; white-space: nowrap; text-decoration: none; cursor: pointer; }
-.suggest-actions .copy-email { flex: 0 0 auto; background: #ffffff12; border-color: #ffffff70; color: #fff; }
-.suggest-actions .copy-email { display: grid; }
-.copy-email::after { content: "Скопировать email"; grid-area: 1 / 1; visibility: hidden; padding-left: 21px; }
-.copy-button-content { grid-area: 1 / 1; display: flex; justify-content: center; align-items: center; gap: 5px; }
-.copy-email svg { flex: none; width: 16px; height: 16px; }
-.copy-email .check-icon, .copy-email.is-copied .copy-icon { display: none; }
-.copy-email.is-copied .check-icon { display: block; }
+.suggest-actions .world-action { justify-content: center; gap: 5px; min-width: 0; margin: 0; padding: 10px 16px; border: 1px solid transparent; font-family: inherit; font-size: 16px; line-height: 1.3; text-align: center; text-decoration: none; cursor: pointer; }
+.suggest-actions .copy-email { background: #ffffff12; border-color: #ffffff70; color: #fff; }
 .suggest-actions .world-action:focus-visible { outline: 3px solid #f4dca3; outline-offset: 3px; }
-.copy-status { color: #f3d9eb; font-size: 11px; }
-.copy-status:not(:empty) { margin-top: 8px; }
+.copy-status { display: block; color: #f3d9eb; font-size: 13px; }
+.copy-status:not(:empty) { margin-top: 4px; }
 .coming { color: #dce0e3; background: #ffffff18; border: 0; font-family: inherit; cursor: not-allowed; }
 .footer-note { margin: 35px 0 0; color: #a99db9; font-size: 11px; }.footer-note span { color: #d7c0ea; margin-left: 5px; }
-@media (max-width: 750px) { .home { padding: 24px 20px 30px; }.header-note-right { display: none; }.hero { margin-top: 35px; }.logo { width: 100%; margin-bottom: -12px; }.intro { font-size: 13px; }.section-heading { gap: 17px; margin-top: 40px; }.heading-star { font-size: 18px; }.worlds { grid-template-columns: 1fr; gap: 14px; }.footer-note { margin-top: 28px; } }
+@media (max-width: 750px) { .home { padding: 24px 20px 30px; }.header-note-right { display: none; }.hero { margin-top: 35px; }.logo { width: 100%; margin-bottom: -12px; }.section-heading { gap: 17px; margin-top: 40px; }.heading-star { font-size: 18px; }.worlds { grid-template-columns: 1fr; gap: 14px; }.footer-note { margin-top: 28px; } }
 @media (prefers-reduced-motion: reduce) { .world { transition: none; } }

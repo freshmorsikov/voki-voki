@@ -5,31 +5,39 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#18132e" />
   <meta name="description" content="Выбирайте любимый мир и играйте в Воки-воки." />
-  <title>Воки-воки — выбери свой мир</title>
+  <title>Воки-воки: выбери свой мир</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="home.css?v=10" />
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="home.css?v=16" />
 </head>
 <body>
   <main class="home">
     <div class="stars" aria-hidden="true"></div>
     <section class="hero" aria-label="Выбор тематики">
       <img class="logo" src="images/voki-voki-transparent.webp" alt="Воки-воки" />
-      <p class="intro">Объясняй, показывай, угадывай.<br />И отправляйся в любимые миры вместе с друзьями.</p>
+      <p class="intro">Игра для компании по любимым вселенным.<br />Объясняйте слова и выполняйте задания, а друзья пусть угадывают.</p>
+      <h1>Выберите мир</h1>
       <div class="worlds">
         <a class="world world-potter" href="game.html?theme=harry-potter" aria-label="Играть в Гарри Поттера">
           <span class="world-art potter-art" aria-hidden="true"><img class="world-image" src="images/world-owl.webp" alt="" /></span>
-          <span class="world-content"><span class="world-kicker">МАГИЯ ЖДЁТ</span><strong>Гарри Поттер</strong><span class="world-description">Заклинания, тайны и немного волшебства</span><span class="world-action">Играть</span></span>
+          <span class="world-content"><span class="world-kicker">МАГИЯ ЖДЁТ</span><strong>Гарри Поттер</strong><span class="world-description">Заклинания, тайны и немного волшебства</span><span class="world-action">Выбрать мир</span></span>
         </a>
         <a class="world world-thrones" href="game.html?theme=game-of-thrones" aria-label="Играть в Игру престолов">
           <span class="world-art thrones-art" aria-hidden="true"><img class="world-image" src="images/world-dragon.webp" alt="" /></span>
-          <span class="world-content"><span class="world-kicker">ЗИМА БЛИЗКО</span><strong>Игра престолов</strong><span class="world-description">Драконы, великие дома и борьба за трон</span><span class="world-action">Играть</span></span>
+          <span class="world-content"><span class="world-kicker">ЗИМА БЛИЗКО</span><strong>Игра престолов</strong><span class="world-description">Драконы, великие дома и борьба за трон</span><span class="world-action">Выбрать мир</span></span>
         </a>
         <div class="world world-suggest">
           <span class="world-art suggest-art" aria-hidden="true"><img class="world-image" src="images/world-letter.webp" alt="" /></span>
-          <div class="world-content"><span class="world-kicker">ЕСТЬ ИДЕЯ?</span><strong>Предложи новую тему</strong><span class="world-description">test@gmail.com</span><div class="suggest-actions"><a class="world-action" href="mailto:test@gmail.com?subject=%D0%9D%D0%BE%D0%B2%D0%B0%D1%8F%20%D1%82%D0%B5%D0%BC%D0%B0%20%D0%B4%D0%BB%D1%8F%20%D0%92%D0%BE%D0%BA%D0%B8-%D0%B2%D0%BE%D0%BA%D0%B8">Предложить</a><button class="world-action copy-email" type="button"><span class="copy-button-content"><svg class="copy-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5" y="4" width="8" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M3 10V3.5A1.5 1.5 0 0 1 4.5 2H10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><svg class="check-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 8 3.2 3.2L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="copy-label">Скопировать email</span></span></button></div><span class="copy-status" role="status" aria-live="polite"></span></div>
+          <div class="world-content">
+            <span class="world-kicker">ЕСТЬ ИДЕЯ?</span><strong>Предложи новую тему</strong><span class="world-description">test@gmail.com</span>
+            <div class="suggest-actions">
+              <a class="world-action" href="mailto:test@gmail.com?subject=%D0%9D%D0%BE%D0%B2%D0%B0%D1%8F%20%D1%82%D0%B5%D0%BC%D0%B0%20%D0%B4%D0%BB%D1%8F%20%D0%92%D0%BE%D0%BA%D0%B8-%D0%B2%D0%BE%D0%BA%D0%B8">Предложить</a>
+              <button class="world-action copy-email" type="button"><span class="copy-label">Скопировать email</span></button>
+            </div>
+            <span class="copy-status" role="status" aria-live="polite"></span>
+          </div>
         </div>
       </div>
     </section>

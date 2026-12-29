@@ -5,10 +5,10 @@ const copyStatus = document.querySelector('.copy-status');
 copyEmail.addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText('test@gmail.com');
-    copyEmail.classList.add('is-copied');
     copyLabel.textContent = 'Скопировано';
-    copyStatus.textContent = '';
+    copyStatus.textContent = 'Email скопирован.';
   } catch (error) {
+    copyLabel.textContent = 'Скопировать email';
     copyStatus.textContent = 'Не удалось скопировать. Выделите email и скопируйте его вручную.';
   }
 });
